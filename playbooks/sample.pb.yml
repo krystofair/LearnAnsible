@@ -1,0 +1,9 @@
+- name: Play
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: List bin directory
+      ansible.builtin.raw: ls -ltr /usr/bin
+
+    - name: check python command
+      raw: command -v python3

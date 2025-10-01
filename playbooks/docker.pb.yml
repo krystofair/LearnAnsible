@@ -1,0 +1,9 @@
+---
+- name: Run tests in containers
+  hosts: kontenery
+  gather_facts: no
+  connection: docker
+  roles:
+    - prepare
+    - test
+...

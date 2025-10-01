@@ -1,0 +1,9 @@
+kontenery:  # lokalne
+  hosts:
+    ubuntu:
+      ansible_host: ubuntu-1
+    debian:
+      ansible_host: debian-1
+    rockylinux:
+      ansible_host: rhel-1
+

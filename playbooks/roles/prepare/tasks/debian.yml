@@ -1,0 +1,6 @@
+---
+- name: Install python 3.10
+  ansible.builtin.apt:
+    name: python3=3.10
+    state: present
+...

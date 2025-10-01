@@ -1,0 +1,33 @@
+---
+- name: Install python 3.10
+  import_tasks: debian.yml
+  # This below will work, but can't using apostrofes, and there is a WARNING about
+  # using {{ }} {% %} in conditional statements, what is weird because I used jinja2
+  # engine in my some django so I knew what I'm doing.
+  # After seeing error message for the first time. :)
+  # when: "\"{{ container|upper }}\" == \"DEBIAN\" or \"{{ container|upper }}\" == \"UBUNTU\""
+  # XXX: To not escape like above use below order of qoutes
+  when: '"{{ container|upper }}" == "DEBIAN" or "{{ container|upper }}" == "UBUNTU"'
+  # This WONT work because list is like checking `if all(*when)`
+  # when:
+  #   - '"{{ container|upper }}" == "DEBIAN"'
+  #   - '"{{ container|upper }}" == "UBUNTU"'
+
+# - name: Install python 3.10
+#   include_tasks: debian.yml
+#   when: "{{ container|upper }} == UBUNTU"
+
+- name: Install python 3.10
+  import_tasks: rhelbased.yml
+  when: '"{{ container|upper }}" == "ROCKYLINUX"'
+
+- name: Install requirements in Python
+  pip:
+    requirements: /usr/src/noobs/tests/requirements.txt
+    state: present
+
+- name: Import source code into container
+  copy:
+    src: /usr/src/noobs/
+    dest: /usr/src/noobs/
+...

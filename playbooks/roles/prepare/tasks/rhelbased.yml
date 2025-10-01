@@ -1,0 +1,6 @@
+---
+- name: Install python 3.10
+  ansible.builtin.dnf:
+    name: ["python3 = 3.10"]
+    state: present
+...

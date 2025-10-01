@@ -1,0 +1,6 @@
+---
+- name: Run pytest in container and get results
+  shell:
+    chdir: /usr/src/noobs/tests
+    cmd: pytest -k test_chce_git_ps1_status.py
+...
