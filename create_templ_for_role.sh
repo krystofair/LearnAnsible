@@ -1,6 +1,5 @@
 #!/bin/bash
 
-set -xe
 
 ROLE_DIR_TEMPLATE_NAME="role-change_my_name"
 

@@ -1,0 +1,47 @@
+---
+- name: Create containers to tests
+  hosts: kontenery
+  connection: local
+  gather_facts: no
+  # XXX: 1) container_version is not defined
+  #      2) docker.io/{library,rockylinux} is not configured.
+  #      3) name can have better identifier.
+  # tasks:
+  #   - name: Create {{ container|title }}
+  #     containers.podman.podman_container:
+  #       name: "{{ container|lower }}-tox"
+  #       image: docker.io/library/{{ container }}:{{ container_version }}
+  #       state: started
+  #       auto_remove: yes
+  #       command: sleep 3600
+  tasks:
+    - name: Create Ubuntu
+      delegate_to: localhost
+      when: '"{{ container|upper }}" == "UBUNTU"'
+      containers.podman.podman_container:
+        name: ubuntu-1
+        image: docker.io/library/ubuntu:22.04
+        state: started
+        auto_remove: yes
+        command: sleep 3600
+
+    - name: Create Debian
+      delegate_to: localhost
+      when: '"{{ container|upper }}" == "DEBIAN"'
+      containers.podman.podman_container:
+        name: debian-1
+        image: docker.io/library/debian:12
+        state: started
+        auto_remove: yes
+        command: sleep 3600
+
+    - name: Create Rockylinux
+      delegate_to: localhost
+      when: '"{{ container|upper }}" == "ROCKYLINUX"'
+      containers.podman.podman_container:
+        name: rocky-1
+        image: docker.io/rockylinux/rockylinux:8
+        state: started
+        auto_remove: yes
+        command: sleep 3600
+...
