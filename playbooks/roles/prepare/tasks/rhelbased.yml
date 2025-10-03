@@ -1,22 +1,22 @@
 ---
 - name: build repository in yum.repos.d/
-  raw: |
+  raw: |+
     cat <<EOF - > /etc/yum.repos.d/python310.repo
     # Python310 repository
     #
-    mirrorlist=https://pkgs.sysadmins.ws/el8/modular/x86_64/python310/
+    [python310]
+    name=Python3.10 repo unofficial, do not use it at prod level.
+    baseurl=https://pkgs.sysadmins.ws/el8/modular/x86_64/
     enabled=1
     gpgcheck=0
-    countme=1
+    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-rockytesting
+    countme=0
     EOF
 
 # Failing...
 - name: Install python 3.10
   raw: >
-    dnf install
-    -y
-    --repofrompath python310,{{ rhel_repo_python310 }}
-    /tmp/python310.rpm
+    dnf install -y python310-3.10.8-1.el8.x86_64
 
 # OR?
 # - name: Prepare new repository in /etc/yum.repos.d/
