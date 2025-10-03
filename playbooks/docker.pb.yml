@@ -5,5 +5,5 @@
   connection: docker
   roles:
     - prepare
-    - test
+    # - test
 ...

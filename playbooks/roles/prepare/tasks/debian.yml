@@ -1,6 +1,9 @@
 ---
 - name: Install python 3.10
-  ansible.builtin.apt:
-    name: python3=3.10
-    state: present
+  raw: dpkg -i /tmp/python310.deb
+
+# - name: Install python 3.10
+#   ansible.builtin.apt:
+#     name: python3=3.10
+#     state: present
 ...

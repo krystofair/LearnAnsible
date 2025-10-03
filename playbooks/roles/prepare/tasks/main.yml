@@ -1,4 +1,40 @@
 ---
+- name: Check command accessible and choose first of it, take output from stdout
+  connection: local
+  register: cmd
+  raw: |
+    if test -n "$(command -v curl)"; then CMD=curl;
+    elif test -n "$(command -v wget)"; then CMD=wget;
+    fi;
+    echo -n $CMD;
+
+- when: cmd.stdout == ""
+  fail:
+    msg: The command to download packages wasn't found.
+
+- when: '"{{ container|upper }}" == "DEBIAN" or "{{ container|upper }}" == "UBUNTU"'
+  include_vars:
+    file: debian.yml
+
+- when: '"{{ container|upper }}" == "ROCKYLINUX"'
+  include_vars:
+    file: rhel.yml
+
+- name: Download python3.10 distribution package
+  connection: local  # this is possible for task 
+  shell:
+    cmd: '{{ cmd.stdout }} -sSL {{ python310_remote_path }} -o {{ python310_path_file }}'
+    creates: '{{ python310_path_file }}'
+
+- name: Copy package to /tmp/ for installation
+  connection: local
+  vars:
+    src: '{{ python310_path_file }}'
+    dest: /tmp/
+  command:
+    chdir: /usr/bin
+    cmd: podman cp {{ src }} {{ container }}:{{ dest }}
+
 - name: Install python 3.10
   import_tasks: debian.yml
   # This below will work, but can't using apostrofes, and there is a WARNING about
@@ -21,13 +57,16 @@
   import_tasks: rhelbased.yml
   when: '"{{ container|upper }}" == "ROCKYLINUX"'
 
-- name: Install requirements in Python
-  pip:
-    requirements: /usr/src/noobs/tests/requirements.txt
-    state: present
+- name: Ensure pip
+  raw: python3 -m ensurepip
 
 - name: Import source code into container
   copy:
     src: /usr/src/noobs/
     dest: /usr/src/noobs/
+
+- name: Install requirements in Python
+  pip:
+    requirements: /usr/src/noobs/tests/requirements.txt
+    state: present
 ...

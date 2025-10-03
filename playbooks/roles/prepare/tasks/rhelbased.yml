@@ -1,6 +1,13 @@
 ---
 - name: Install python 3.10
-  ansible.builtin.dnf:
-    name: ["python3 = 3.10"]
-    state: present
+  raw: dnf install -y /tmp/python310.rpm
+  # ansible.builtin.dnf:
+  #   name: /tmp/python310.rpm
+  #   state: present
+
+# This is for approach when networking is working at container.
+# - name: Install python 3.10
+#   ansible.builtin.dnf:
+#     name: ["python3 = 3.10"]
+#     state: present
 ...

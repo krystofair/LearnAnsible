@@ -1,0 +1,2 @@
+python310_path_file: ~/.ansible/tmp/python310.rpm
+python310_remote_path: "https://pkgs.sysadmins.ws/el8/modular/x86_64/python310/python310-3.10.8-1.el8.x86_64.rpm"

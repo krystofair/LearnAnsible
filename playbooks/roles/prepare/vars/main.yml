@@ -1,3 +1,5 @@
 ---
-container: set_me
+# container:
+#   name: thename
+#   type: thetype
 ...
