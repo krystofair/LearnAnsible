@@ -59,14 +59,17 @@
 
 - name: Ensure pip
   raw: python3 -m ensurepip
+  tags: py
 
 - name: Import source code into container
-  copy:
-    src: /usr/src/noobs/
-    dest: /usr/src/noobs/
+  connection: local
+  ansible.builtin.command:
+    chdir: /usr/bin
+    cmd: podman cp -a /usr/src/noobs {{ container }}:/usr/src/
 
 - name: Install requirements in Python
   pip:
     requirements: /usr/src/noobs/tests/requirements.txt
     state: present
+  tags: py
 ...

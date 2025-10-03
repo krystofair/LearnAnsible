@@ -1,9 +1,37 @@
 ---
-- name: Install python 3.10
-  raw: dpkg -i /tmp/python310.deb
+
+# # XXX: Should failed without apt update
+# - name: Install python 3.10  (2) For ? checking state.:P
+# # `ignoring errors=yes` because of not installed python3 yet, which ansible require(?)
+#   ignore_errors: yes
+#   ansible.builtin.apt:
+#     name: python=3.10.*
+#     state: present
+
+- name: APT update && upgrade
+  raw: apt update && apt upgrade -y
+
+# in ubuntu repository is python3.10 so we are ready to go
+- name: APT install python3.10
+  raw: apt install python3=3.10.* -y
+
+- name: Check python3.10 installation
+  register: RES
+  raw: echo $(command -v python3.10)
+  failed_when: RES.stdout == ""
+
+# - name: APT update
+#   ansible.builtin.apt:
+#     update_cache: yes
+
+# - ansible.builtin.apt:
+#     ignore_errors: yes
+#     deb: /tmp/python310.deb
+#     state: present
+
+- name: Delete python310 package from tmp dir
+  raw: rm -rf /tmp/python310.deb
 
 # - name: Install python 3.10
-#   ansible.builtin.apt:
-#     name: python3=3.10
-#     state: present
+#   raw: dpkg -i /tmp/python310.deb
 ...
