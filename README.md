@@ -10,3 +10,8 @@ Ansible is goood
 
 - It is *Half Static Half Dynamic*.
 - It may have redundant tasks.
+
+
+
+## TODO - prepare better images.
+This will ease working with it dramatically I guess.
