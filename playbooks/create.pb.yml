@@ -13,7 +13,7 @@
   #       image: docker.io/library/{{ container }}:{{ container_version }}
   #       state: started
   #       auto_remove: yes
-  #       command: sleep 3600
+  #       command: sleep 7200
   tasks:
     - name: Create Ubuntu
       when: '"{{ container|upper }}" == "UBUNTU"'
@@ -22,7 +22,7 @@
         image: docker.io/library/ubuntu:22.04
         state: started
         auto_remove: yes
-        command: sleep 3600
+        command: sleep 7200
 
     - name: Create Debian
       when: '"{{ container|upper }}" == "DEBIAN"'
@@ -31,7 +31,7 @@
         image: docker.io/library/debian:12
         state: started
         auto_remove: yes
-        command: sleep 3600
+        command: sleep 7200
 
     - name: Create Rockylinux
       when: '"{{ container|upper }}" == "ROCKYLINUX"'
@@ -40,5 +40,5 @@
         image: docker.io/rockylinux/rockylinux:8
         state: started
         auto_remove: yes
-        command: sleep 3600
+        command: sleep 7200
 ...
