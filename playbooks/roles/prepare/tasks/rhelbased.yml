@@ -14,10 +14,10 @@
     EOF
 
 - name: Install python 3.10
-  raw: >
-    dnf install -y python310-3.10.8-1.el8.x86_64
+  raw: dnf install -y python310-3.10.8-1.el8.x86_64
 
-- raw: ln -s $(command -v python3.10) /usr/bin/python3
+- name: Making symbolic link python3 -> python3.10
+  raw: test -f /usr/bin/python3 || ln -s $(command -v python3.10) /usr/bin/python3
 
 # OR?
 # - name: Prepare new repository in /etc/yum.repos.d/

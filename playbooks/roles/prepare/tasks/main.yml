@@ -20,11 +20,12 @@
   include_vars:
     file: rhel.yml
 
-- name: Download python3.10 distribution package
-  connection: local  # this is possible for task 
-  shell:
-    cmd: '{{ cmd.stdout }} -sSL {{ python310_remote_path }} -o {{ python310_path_file }}'
-    creates: '{{ python310_path_file }}'
+# this is not needed more
+# - name: Download python3.10 distribution package
+#   connection: local  # this is possible for task 
+#   shell:
+#     cmd: '{{ cmd.stdout }} -sSL {{ python310_remote_path }} -o {{ python310_path_file }}'
+#     creates: '{{ python310_path_file }}'
 
 - name: Copy package to /tmp/ for installation
   connection: local
@@ -57,19 +58,17 @@
   import_tasks: rhelbased.yml
   when: '"{{ container|upper }}" == "ROCKYLINUX"'
 
-- name: Ensure pip
-  raw: python3 -m ensurepip
-  tags: py
-
 - name: Import source code into container
   connection: local
   ansible.builtin.command:
     chdir: /usr/bin
     cmd: podman cp -a /usr/src/noobs {{ container }}:/usr/src/
 
-- name: Install requirements in Python
-  pip:
-    requirements: /usr/src/noobs/tests/requirements.txt
-    state: present
+- name: Bring pytest to live
+  import_tasks: require-pytest.yml
   tags: py
+
+# - name: Install requirements in Python
+#   raw: python3 -m pip install -r /usr/src/noobs/tests/requirements.txt
+#   tags: py
 ...

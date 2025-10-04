@@ -1,0 +1,22 @@
+---
+- command:
+    chdir: ~/.ansible/tmp/
+    # FIXME: hardcoded "curl" as tool to download package.tar.gz
+    cmd: curl -sSL {{ pytest_dwn_link }} -o {{ pytest_filename }}
+  connection: local
+
+- connection: local
+  vars:
+    src: ~/.ansible/tmp/{{ pytest_filename }}
+    dest: /tmp/
+  command:
+    chdir: /usr/bin
+    cmd: podman cp {{ src }} {{ container }}:{{ dest }}
+
+- block:
+  - name: Install pytest by pip using tar.gz. file
+    raw: python3 -m pip install /tmp/{{ pytest_filename }}
+
+  - name: Remove pytest.tar.gz
+    raw: rm -rf /tmp/{{ pytest_filename }}
+...

@@ -15,10 +15,27 @@
 - name: APT install python3.10
   raw: apt install python3=3.10.* -y
 
+# This is stupid test to check how failed_when actually work
+# this should failed but ignore this error :)
+- name: Dummy test of failing tasks
+  register: simple_test
+  raw: echo -n "empty"
+  failed_when: simple_test.stdout == "empty"
+  ignore_errors: yes
+
 - name: Check python3.10 installation
   register: RES
-  raw: echo $(command -v python3.10)
+  raw: echo -n $(command -v python3.10)
   failed_when: RES.stdout == ""
+
+- debug:
+    var:
+      RES
+
+# time consuming task* - a lot to download
+# *on my slow network :)
+- name: Ensure pip
+  raw: apt install python3-pip -y
 
 # - name: APT update
 #   ansible.builtin.apt:
@@ -31,6 +48,7 @@
 
 - name: Delete python310 package from tmp dir
   raw: rm -rf /tmp/python310.deb
+  ignore_errors: yes
 
 # - name: Install python 3.10
 #   raw: dpkg -i /tmp/python310.deb
