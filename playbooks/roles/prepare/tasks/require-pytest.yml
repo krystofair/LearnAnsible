@@ -14,9 +14,17 @@
     cmd: podman cp {{ src }} {{ container }}:{{ dest }}
 
 - block:
-  - name: Install pytest by pip using tar.gz. file
-    raw: python3 -m pip install /tmp/{{ pytest_filename }}
+    - name: Install pytest by pip using tar.gz. file
+      raw: python3 -m pip install /tmp/{{ pytest_filename }}
 
-  - name: Remove pytest.tar.gz
-    raw: rm -rf /tmp/{{ pytest_filename }}
+    - name: Remove pytest.tar.gz
+      raw: rm -rf /tmp/{{ pytest_filename }}
+
+    - name: Check if pytest is installed
+      raw: test $(command -v pytest) || false
+
+  rescue:
+    - name: Just install pytest from internet..
+      raw: python3 -m pip install pytest==8.4.2
+
 ...
